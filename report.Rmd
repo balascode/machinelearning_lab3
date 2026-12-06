@@ -1,0 +1,91 @@
+---
+title: "Machine Learning - Computer Lab 3, Block 1"
+author: "Venkata Balaji Anupoju (venan324), Hampus Beijer (hambe399), Thai Pham (duyph635)"
+output:
+  pdf_document:
+    number_sections: true
+    toc: false
+fontsize: 10pt
+geometry: margin=0.75in
+params:
+  draft: true
+---
+
+```{r lab3-setup, include=FALSE}
+knitr::opts_knit$set(root.dir = normalizePath(".", mustWork = TRUE))
+knitr::opts_chunk$set(
+  echo = FALSE,
+  message = FALSE,
+  warning = FALSE,
+  error = FALSE,
+  fig.align = "center",
+  out.width = "85%"
+)
+
+assignment_files <- c(
+  "Assignment 1. Theory" = "assignment1.Rmd",
+  "Assignment 2. Kernel methods" = "Balaji/assignment2.Rmd",
+  "Assignment 3. Support vector machines" = "Hampus/assignment3.Rmd",
+  "Assignment 4. Neural networks" = "Thai/assignment4.Rmd"
+)
+
+if (!params$draft) {
+  missing_files <- assignment_files[!file.exists(assignment_files)]
+  if (length(missing_files)) {
+    stop("Missing assignment files: ", paste(missing_files, collapse = ", "))
+  }
+  unfinished <- vapply(assignment_files, function(path) {
+    any(grepl("TODO:", readLines(path, warn = FALSE), fixed = TRUE))
+  }, logical(1))
+  if (any(unfinished)) {
+    stop("Remove unfinished placeholders before submission: ",
+         paste(assignment_files[unfinished], collapse = ", "))
+  }
+}
+```
+
+```{r lab3-assignments, results='asis', echo=FALSE}
+for (section in names(assignment_files)) {
+  path <- assignment_files[[section]]
+  if (file.exists(path)) {
+    # Each assignment has its own variables; quiet suppresses knit progress.
+    cat("\n\n", knitr::knit_child(
+      path,
+      envir = new.env(parent = globalenv()),
+      quiet = TRUE
+    ), "\n\n", sep = "")
+  } else {
+    cat("\n\n# ", section, "\n\nTODO: Missing ", path, ".\n\n", sep = "")
+  }
+}
+```
+
+```{r lab3-appendix, results='asis', echo=FALSE}
+appendix_sources <- assignment_files[-1]
+appendix_sources <- appendix_sources[file.exists(appendix_sources)]
+
+if (length(appendix_sources)) {
+  cat("\n\n\\clearpage\n\n# Code Appendix\n\n")
+  for (section in names(appendix_sources)) {
+    source_file <- normalizePath(appendix_sources[[section]], mustWork = TRUE)
+    code_file <- tempfile(fileext = ".R")
+
+    # Extract the code in another R session to avoid nested knitr state.
+    callr::r(
+      function(input, output) {
+        knitr::purl(input, output = output, documentation = 0, quiet = TRUE)
+        invisible(NULL)
+      },
+      args = list(input = source_file, output = code_file)
+    )
+
+    code_lines <- readLines(code_file, warn = FALSE)
+    unlink(code_file)
+
+    cat("\n\n## ", section, "\n\n", sep = "")
+    cat("````r\n")
+    cat(code_lines, sep = "\n")
+    cat("\n````\n\n")
+  }
+}
+```

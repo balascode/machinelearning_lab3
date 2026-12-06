@@ -1,0 +1,42 @@
+# Assignment 4. Neural networks
+
+## Learning the sine function
+
+TODO: Fit the sigmoid network and plot and discuss predictions.
+
+```{r a4_task1, include=FALSE}
+# Add the analysis here.
+```
+
+## Activation functions
+
+TODO: Repeat with linear, ReLU and softplus.
+
+```{r a4_task2, include=FALSE}
+# Add the analysis here.
+```
+
+## Predictions outside the training interval
+
+TODO: Evaluate the original network on the new inputs.
+
+```{r a4_task3, include=FALSE}
+# Add the analysis here.
+```
+
+## Why predictions approach a constant
+
+TODO: Inspect the learned weights and explain the behavior.
+
+```{r a4_task4, include=FALSE}
+# Add the analysis here.
+```
+
+## Learning the inverse relationship
+
+TODO: Fit the inverse model and discuss its limitations.
+
+```{r a4_task5, include=FALSE}
+# Add the analysis here.
+```
+

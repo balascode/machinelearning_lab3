@@ -1,0 +1,13 @@
+# Assignment 1. Theory
+
+## Question 1. What is the kernel trick?
+
+TODO: Balaji — answer from MLFC and include the relevant page numbers.
+
+## Question 2. In the literature, it is common to see a formulation of SVMs that makes use of a hyperparameter C. What is the purpose of this hyperparameter?
+
+TODO: Hampus — answer from MLFC and include the relevant page numbers.
+
+## Question 3. In neural networks, what do we mean by mini-batch and epoch?
+
+TODO: Thai — answer from MLFC and include the relevant page numbers.
