@@ -63,9 +63,11 @@ range(st$air_temperature)
 sum(is.na(st))
 
 #'
-#' The two datasets were merged using station_number, resulting
-#' in 50,000 temperature observations with their corresponding
-#' station information. No missing values were found.
+#'
+#' The weather station and temperature datasets were merged
+#' using station_number to obtain the geographical information
+#' for each temperature measurement. The resulting dataset
+#' contained 50,000 observations with no missing values.
 #'
 
 
@@ -98,10 +100,11 @@ length(forecast_times)
 sum(st$datetime < forecast_times[1])
 
 #'
-#' The forecast was made for the location at latitude 58.4274
-#' and longitude 14.826 on 4 November 2013. Temperatures were
-#' predicted every two hours from 04:00 to 24:00. Only measurements
-#' taken before each prediction time were used.
+#' We selected the location at latitude 58.4274 and longitude
+#' 14.826 and made a temperature forecast for 4 November 2013.
+#' The temperatures were predicted at two-hour intervals
+#' from 04:00 to midnight. For each prediction, only measurements
+#' recorded before the corresponding date and time were used.
 #'
 
 
@@ -157,7 +160,6 @@ summary(st$k_distance)
 #'
 #' where $d$ is the distance and $h$ is the kernel width.
 #'
-
 
 #' ### Kernel width plots
 
@@ -223,35 +225,39 @@ abline(v = h_time, lty = 2, col = "gray")
 par(old_par)
 
 #'
-#' The Gaussian kernel widths were manually selected as 100 km
-#' for geographical distance, 30 days for date difference and
-#' 3 hours for time difference.
+#' We chose kernel widths of 100 km, 30 days and 3 hours
+#' for geographical distance, date difference and time
+#' difference, respectively.
 #'
-#' The plots show that the kernel weights decrease as the
-#' distance increases. Measurements from nearby locations,
-#' recent dates and similar times of the day receive higher
-#' weights. The widths were chosen manually without using
-#' cross-validation.
+#' As shown in the plots, the weights are close to one
+#' for small distances and gradually approach zero as
+#' the distances increase. These widths were chosen
+#' manually to give greater importance to nearby stations,
+#' recent measurements and similar times of the day,
+#' without using cross-validation.
 #'
 
 
 #' ## Temperature prediction
 #'
-#' The three Gaussian kernels were combined using two methods:
+#' The temperature forecast was calculated in two ways.
+#' First, the three kernel weights were added, and then
+#' the same calculation was repeated using their product.
 #'
 #' $$w_i^{sum}=K_{distance,i}+K_{date,i}+K_{time,i}$$
 #'
 #' $$w_i^{product}=K_{distance,i}K_{date,i}K_{time,i}$$
 #'
-#' In both cases, the predicted temperature was calculated
-#' as a weighted average of the available measurements:
+#' For both methods, the predicted temperature was obtained
+#' by taking a weighted average of the historical measurements:
 #'
 #' $$\hat{T}=\frac{\sum_{i=1}^{n}w_iT_i}
 #' {\sum_{i=1}^{n}w_i}.$$
 #'
 #' The date difference was measured in calendar days.
-#' The time difference was calculated on a 24-hour cycle,
-#' so that times close to midnight were treated appropriately.
+#' For the time difference, we used a 24-hour cycle so
+#' that, for example, 23:00 and 01:00 were treated as
+#' two hours apart rather than 22 hours.
 #'
 
 #+ a2_temperature_prediction, include=FALSE
@@ -402,22 +408,26 @@ legend(
 
 
 #'
-#' Both methods predict an increase in temperature towards
-#' midday, followed by a decrease in the evening. The sum
-#' of kernels gives a maximum temperature of 6.21°C at 14:00,
-#' while the product of kernels gives a maximum of 10.10°C
-#' at 12:00.
+#' Both forecasts show an increase in temperature towards
+#' midday and a gradual decrease afterwards. The highest
+#' predicted temperature is 6.21°C at 14:00 when using
+#' the sum of kernels and 10.10°C at 12:00 when using
+#' their product.
 #'
-#' The product-based forecast gives higher temperatures
-#' throughout the day and shows greater variation.
-#' This difference occurs because the sum allows measurements
-#' to contribute even when they are distant in one or more
-#' dimensions. The product gives more weight to measurements
-#' that are close in terms of location, date and time together.
+#' The product gives higher temperature predictions throughout
+#' the day, with a more noticeable difference between daytime
+#' and nighttime temperatures.
 #'
-#' The product therefore produces a more localized forecast,
-#' while the sum gives a smoother estimate based on a broader
-#' range of measurements. Without actual temperature values
-#' for comparison, we cannot conclude which forecast is more
-#' accurate.
+#' With the sum, a measurement from a distant station or
+#' an older date can still receive a relatively large weight
+#' if it is close in another dimension. In contrast, with
+#' the product, a small value in any of the three kernels
+#' reduces the overall weight.
+#'
+#' This explains why the sum gives a smoother forecast,
+#' while the product is more influenced by local and recent
+#' weather conditions at similar times of the day. However,
+#' without comparing the predictions with actual temperatures,
+#' it is difficult to determine which method is more accurate.
+#'
 

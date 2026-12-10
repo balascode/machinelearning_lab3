@@ -2,7 +2,7 @@
 
 ## Question 1. What is the kernel trick?
 
-TODO: Balaji — answer from MLFC and include the relevant page numbers.
+According to MLFC (Section 8.2, p. 194), the kernel trick allows us to work with non-linear feature transformations without explicitly calculating the transformed features. Instead of transforming the input data and calculating the inner product between the new feature vectors, we can obtain the same result directly using a suitable kernel function. This makes it possible to capture complex, non-linear relationships in the data without having to construct a potentially very large or even infinite number of features.
 
 ## Question 2. In the literature, it is common to see a formulation of SVMs that makes use of a hyperparameter C. What is the purpose of this hyperparameter?
 
