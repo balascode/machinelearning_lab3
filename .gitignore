@@ -19,5 +19,5 @@ Thumbs.db
 *.toc
 
 # Generated report; only the coordinator exports the submission PDF
-/report.pdf
-/report.tex
+/Lab3_BTH.pdf
+/Lab3_BTH.tex
