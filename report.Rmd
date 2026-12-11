@@ -19,7 +19,7 @@ knitr::opts_chunk$set(
   warning = FALSE,
   error = FALSE,
   fig.align = "center",
-  out.width = "85%"
+  out.width = "90%"
 )
 
 assignment_files <- c(
@@ -60,8 +60,6 @@ for (section in names(assignment_files)) {
 }
 ```
 
-## Statement of Contribution
-Thai was responsible for the third theoretical question and Assignment 4 (Neural Networks). Hampus was responsible for the second theoretical question and Assignment 3 (Support Vector Machines), while Balaji was responsible for the first theoretical question and Assignment 2 (Kernel Methods). All group members subsequently discussed their respective solutions, reviewed each other's code, and explained their approaches to ensure a shared understanding of the material. The final report was jointly reviewed before the seminar.
 
 ```{r lab3-appendix, results='asis', echo=FALSE}
 appendix_sources <- assignment_files[-1]
