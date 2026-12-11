@@ -6,8 +6,8 @@ According to MLFC (Section 8.2, p. 194), the kernel trick allows us to work with
 
 ## Question 2. In the literature, it is common to see a formulation of SVMs that makes use of a hyperparameter C. What is the purpose of this hyperparameter?
 
-TODO: Hampus — answer from MLFC and include the relevant page numbers.
+The hyperparameter $C$ controls the trade-off between fitting the training data and maximizing the margin. In MLFC, the SVM formulation instead makes use of the regularization parameter $\lambda$. Based on Equation (9.35b) in Lindholm et al. (2026, p. 237), the corresponding cost parameter can be expressed as $C=1/(2n\lambda)$. Thus, a large value of $C$ corresponds to weaker regularization, penalizing margin violations more heavily and potentially leading to overfitting. Conversely, a small value of $C$ corresponds to stronger regularization, allowing more margin violations and encouraging a wider margin, potentially leading to underfitting.
 
 ## Question 3. In neural networks, what do we mean by mini-batch and epoch?
 
-TODO: Thai — answer from MLFC and include the relevant page numbers.
+A mini-batch is a small subset of the training dataset used to approximate the gradient of the cost function and update the parameters of the neural network. An epoch refers to one complete pass through the entire training dataset. Given $n$ training observations and a mini-batch size of $n_b$, one epoch consists of $n/n_b$ iterations, assuming that $n$ is divisible by $n_b$. The training data are randomly shuffled before each epoch to obtain representative mini-batches (Lindholm et al., 2026, Section 5.5, p. 129).
