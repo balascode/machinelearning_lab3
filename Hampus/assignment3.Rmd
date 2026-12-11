@@ -17,14 +17,12 @@ The estimate of the generalisation error of the model, filter2, is 14.98% which 
 
 ## Manual SVM predictions
 
-TODO: Implement the missing expressions and compare the first ten decision values.
-
 ```{r a3_task3, include=FALSE}
 # Lab 3 block 1 of 732A99/TDDE01/732A68 Machine Learning
 # Author: jose.m.pena@liu.se
 # Made for teaching purposes
 require(kernlab)
-require(kableExtra)
+require(knitr)
 set.seed(1234567890)
 
 data(spam)
@@ -98,6 +96,6 @@ df <- data.frame(
 ```
 
 ```{r,echo=FALSE}
-kable(df, caption = "My predictions using the loop vs the function predict()")
+knitr::kable(df, caption = "My predictions using the loop vs the function predict()")
 ```
 
