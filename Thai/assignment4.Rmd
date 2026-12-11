@@ -29,7 +29,7 @@ nn <- neuralnet(formula = Sin ~ Var, data = tr, hidden = 10,
 pred <- predict(object = nn, newdata = te["Var"])  
 
 ```
-```{r a4_task1_plot, echo = FALSE, fig.width =6.4, fig.height=4, fig.cap="Training data, test data and neural network predictions using logistic activation."}
+```{r a4_task1_plot, echo = FALSE, out.width = "50%", fig.cap="Training data, test data and neural network predictions using logistic activation."}
 ### Plot the training observations ###
 plot(tr$Var, tr$Sin,
      cex = 2, col = "black",
@@ -86,7 +86,7 @@ pred_relu <- predict(object = nn_relu, newdata = te["Var"])
 pred_softplus <- predict(object = nn_softplus, newdata = te["Var"])
 
 ```
-```{r a4_task2_plot, echo=FALSE, fig.cap="Comparison of neural network predictions using logistic, linear, ReLU and softplus activation functions."}
+```{r a4_task2_plot, echo=FALSE,fig.cap="Comparison of neural network predictions using logistic, linear, ReLU and softplus activation functions."}
 ### Plot the predictions with different activation functions ###
 # A common plotting function to avoid repeating the same code
 plot_nn <- function(predictions, title) {
@@ -238,9 +238,11 @@ nn_inverse <- neuralnet(formula = Var ~ Sin, data = inverse_data,
 
 ### Predict on the training data ###
 pred_inverse <- predict(object = nn_inverse, newdata = inverse_data["Sin"])
-
 ```
-```{r a4_task5_plot, echo=FALSE, fig.width=6.4, fig.height=4, fig.cap="Neural network predictions of x from sin(x)."}
+
+
+
+```{r a4_task5_plot, echo=FALSE, fig.width=6.4, fig.height=4, fig.pos = "h",fig.cap="Neural network predictions of x from sin(x)."}
 ### Plot the training data and the corresponding predictions ###
 plot(inverse_data$Sin, inverse_data$Var,
      cex = 1, col = "black", xlim = c(-1, 1),
@@ -256,3 +258,6 @@ legend(x = "topleft", legend = c("Training", "Predicted"),
 The neural network performs poorly even though all 500 observations are used for both training and prediction. This can be explained by the fact that the sine function is not one-to-one over the interval $[0,10]$. Multiple values of $x$ can produce the same value of $\sin(x)$, whereas the neural network can only return a single prediction for a given input.
 
 Since the neural network minimizes the sum of squared errors (err.fct = "sse" as default), it attempts to find a compromise between the possible response values. This explains why many of the predicted values lie between the different branches of the true relationship rather than closely following the observed values. The poor predictive performance is therefore primarily explained by the ambiguity of the inverse relationship, rather than a lack of training data.
+
+# Statement of Contribution
+Thai was responsible for the third theoretical question and Assignment 4 (Neural Networks). Hampus was responsible for the second theoretical question and Assignment 3 (Support Vector Machines), while Balaji was responsible for the first theoretical question and Assignment 2 (Kernel Methods). All group members subsequently discussed their respective solutions, reviewed each other's code, and explained their approaches to ensure a shared understanding of the material. The final report was jointly reviewed before the seminar.
